@@ -1,0 +1,132 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+.product-page {
+  margin-top: 80px;
+  padding: 0 5%;
+}
+
+.product-page h1 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: #1e293b;
+}
+
+.product-entry {
+  max-width: 900px;
+  margin: auto;
+  background: #f8fafc;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.product-details {
+  flex: 2;
+  font-size: 0.95rem;
+  color: #334155;
+}
+
+.product-details h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #1e293b;
+}
+
+.product-details p {
+  margin: 0.5rem 0;
+}
+
+.product-image {
+  flex: 1;
+}
+
+.product-image img {
+  max-width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.admin-links {
+  margin-top: 1.5rem;
+}
+
+.admin-links a {
+  display: inline-block;
+  margin-right: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  background: #333;
+  color: #fff;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.admin-links a:hover {
+  background: #2f3e33;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+
+.add-product-btn.back {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.6rem 1.2rem;
+  background: #333;
+  color: #fff;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.add-product-btn.back:hover {
+  color: white;
+  background: #2f3e33;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+}
+</style>
+
+<div class="product-page">
+  <h1 class="heading">Product Detail</h1>
+
+  <div class="product-entry">
+
+    <div class="product-details">
+      <h2>{{ product.name }}</h2>
+      <p>{{ product.description }}</p>
+      <p><strong>Price:</strong> ₱{{ product.price }}</p>
+      <p><strong>Category:</strong> {{ product.category }}</p>
+      <p><strong>Product Type:</strong> {{ product.product_type }}</p>
+
+      {% if user.is_staff %}
+      <div class="admin-links">
+        <a href="{% url 'product_update' product.pk %}">+ Edit</a>
+        <a href="{% url 'product_delete' product.pk %}">- Delete</a>
+      </div>
+      {% endif %}
+
+      <button onclick="window.location.href='{% url 'products' %}'" class="add-product-btn back">← Back</button>
+    </div>
+
+    <div class="product-image">
+      {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock content %}

@@ -1,0 +1,149 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="UTF-8">
+    <title>Home Page</title>
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/base1.css' %}">
+</head>
+
+<body>
+
+  {% include 'app/navbar.html' %}
+
+<div class="auth-status">
+    {% if user.is_authenticated %}
+        <p class="auth-text">
+            Welcome back, <strong>{{ user.username }}</strong> 🌿
+        </p>
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">
+                Log Out
+            </button>
+        </form>
+    {% else %}
+        <p class="auth-text muted">
+            You are not logged in
+        </p>
+    {% endif %}
+</div>
+
+{% block content %}
+{% endblock content %}
+
+
+    <script src ="{% static 'js/base.js' %}"></script>
+
+</body>
+
+<script>
+
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  function updateCartCount() {
+    const countElement = document.getElementById("cart-count");
+    if (countElement) {
+      countElement.textContent = cart.length;
+    }
+  }
+
+  document.querySelectorAll(".add-to-cart").forEach(button => {
+    button.addEventListener("click", function (e) {
+      e.preventDefault();
+
+      const product = {
+        name: this.dataset.name,
+        price: this.dataset.price
+      };
+
+      cart.push(product);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+
+      alert(`${product.name} added to cart!`);
+    });
+  });
+
+  updateCartCount();
+
+
+  let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+  function updateWishlistCount() {
+    const countElement = document.getElementById("wishlist-count");
+    if (countElement) {
+      countElement.textContent = wishlist.length;
+    }
+  }
+
+  document.querySelectorAll(".add-to-wishlist").forEach(button => {
+    button.addEventListener("click", function (e) {
+      e.preventDefault();
+
+      const product = {
+        name: this.dataset.name,
+        price: this.dataset.price
+      };
+
+      wishlist.push(product);
+      localStorage.setItem("wishlist", JSON.stringify(wishlist));
+      updateWishlistCount();
+
+      alert(`${product.name} added to wishlist!`);
+    });
+  });
+
+  updateWishlistCount();
+});
+
+
+    document.addEventListener("DOMContentLoaded", function () {
+  let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+  function updateWishlistCount() {
+    const countElement = document.getElementById("wishlist-count");
+    if (countElement) {
+      countElement.textContent = wishlist.length;
+    }
+  }
+
+  document.querySelectorAll(".add-to-wishlist").forEach(button => {
+    button.addEventListener("click", function (e) {
+      e.preventDefault();
+
+      const product = {
+        id: this.dataset.id || this.dataset.name, // fallback if no id
+        name: this.dataset.name,
+        price: this.dataset.price,
+        image: this.dataset.image
+      };
+
+      // Prevent duplicates
+      if (!wishlist.some(item => item.id === product.id)) {
+        wishlist.push(product);
+        localStorage.setItem("wishlist", JSON.stringify(wishlist));
+        updateWishlistCount();
+        alert(`${product.name} added to wishlist!`);
+      } else {
+        alert(`${product.name} is already in your wishlist.`);
+      }
+    });
+  });
+
+  updateWishlistCount();
+});
+
+</script>
+
+
+
+
+</html>

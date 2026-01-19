@@ -1,0 +1,23 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block content %}
+<div style="text-align:center; margin-top:5rem;">
+    <h1>Thank you for your purchase! 🎉</h1>
+    <p id="purchase-message">You successfully bought your product.</p>
+    <a href="{% url 'home' %}" style="margin-top:2rem; display:inline-block; padding:0.5rem 1rem; background:#28a745; color:#fff; border-radius:0.3rem; text-decoration:none;">Back to Home</a>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    // Get the last purchased product from localStorage
+    const lastPurchase = localStorage.getItem("lastPurchase");
+    
+    if (lastPurchase) {
+        const msg = document.getElementById("purchase-message");
+        msg.textContent = `You successfully bought "${lastPurchase}"!`;
+    }
+});
+</script>
+
+{% endblock content %}

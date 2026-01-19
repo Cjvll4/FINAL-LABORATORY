@@ -1,0 +1,161 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+.cart-wrapper {
+  margin-top: 80px;
+  padding: 0 5%;
+}
+
+.cart-wrapper h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: #1e293b;
+}
+
+.cart-container {
+  max-width: 900px;
+  margin: auto;
+  background: #f8fafc;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  padding: 2rem;
+}
+
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  color: #334155;
+}
+
+.cart-table th, .cart-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.cart-table th {
+  background: #f1f5f9;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.cart-table tr:hover {
+  background: #f9fafb;
+}
+
+
+.remove-btn {
+  background: crimson;
+  color: #fff;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  margin-right: 0.5rem;
+  border-radius: 0.3rem;
+  cursor: pointer;
+}
+
+.remove-btn:hover {
+  background: darkred;
+}
+
+.buy-btn {
+  background: #28a745;
+  color: #fff;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.3rem;
+  cursor: pointer;
+}
+
+.buy-btn:hover {
+  background: #218838;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 2rem;
+  color: #64748b;
+  font-style: italic;
+}
+</style>
+
+<div class="cart-wrapper">
+  <h2>Your Cart</h2>
+
+  <div class="cart-container">
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Price</th>
+          <th style="width: 200px;">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="cart-items"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const cartItems = document.getElementById("cart-items");
+
+  function renderCart() {
+    cartItems.innerHTML = "";
+
+    if (cart.length === 0) {
+      cartItems.innerHTML =
+        `<tr><td colspan="3" class="empty-message">Your cart is empty</td></tr>`;
+      return;
+    }
+
+    cart.forEach((item, index) => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${item.name}</td>
+        <td>₱${item.price}</td>
+        <td>
+          <button class="remove-btn" data-index="${index}">✖</button>
+          <button class="buy-btn" data-index="${index}" data-name="${item.name}">Buy</button>
+        </td>
+      `;
+      cartItems.appendChild(row);
+    });
+  }
+
+  cartItems.addEventListener("click", function(e) {
+    // REMOVE ITEM
+    if (e.target.classList.contains("remove-btn")) {
+      const index = e.target.dataset.index;
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    // BUY ITEM (Remove from cart + redirect)
+    if (e.target.classList.contains("buy-btn")) {
+      const index = e.target.dataset.index;
+      const productName = e.target.dataset.name;
+
+      // Remove item from cart
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+
+      // Save last purchase for notification page
+      localStorage.setItem("lastPurchase", productName);
+
+      // Redirect to notification page
+      window.location.href = "{% url 'buy_notification' %}";
+    }
+  });
+
+  renderCart();
+});
+</script>
+{% endblock content %}

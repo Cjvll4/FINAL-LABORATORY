@@ -1,0 +1,90 @@
+{% extends 'app/base.html' %}
+{% block content %}
+<style>
+.delete-page {
+  margin-top: 80px;
+  padding: 0 5%;
+}
+
+.delete-wrapper {
+  max-width: 600px;
+  margin: auto;
+  background: #f8fafc;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  text-align: center;
+  font-size: 0.95rem;
+  color: #334155;
+}
+
+.delete-wrapper h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #1e293b;
+}
+
+.delete-wrapper p {
+  margin-bottom: 2rem;
+}
+
+.button-row {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.delete-btn {
+  background: #dc2626; /* red */
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.5rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.delete-btn:hover {
+  background: #b91c1c;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.cancel-btn {
+   background: #333;
+    color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.5rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.3s ease;
+}
+
+.cancel-btn:hover {
+    color:white;
+    background: #2f3e33;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+</style>
+
+<div class="delete-page">
+  <div class="delete-wrapper">
+    <h1>Delete Product</h1>
+    <p>Are you sure you want to delete <strong>"{{ object.name }}"</strong>?</p>
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="button-row">
+        <button type="submit" class="delete-btn">Yes, delete</button>
+        <a href="{% url 'product_detail' object.pk %}" class="cancel-btn">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock content %}

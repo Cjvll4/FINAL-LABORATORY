@@ -1,0 +1,155 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block content %}
+<style>
+.wishlist-wrapper {
+  margin-top: 80px;
+  padding: 0 5%;
+}
+
+.wishlist-wrapper h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: #1e293b;
+}
+
+.wishlist-container {
+  max-width: 900px;
+  margin: auto;
+  background: #f8fafc;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  padding: 2rem;
+}
+
+.wishlist-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  color: #334155;
+}
+
+.wishlist-table th, .wishlist-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.wishlist-table th {
+  background: #f1f5f9;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.wishlist-table tr:hover {
+  background: #f9fafb;
+}
+
+
+.remove-btn {
+  background: crimson;
+  color: #fff;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  margin-right: 0.5rem;
+  border-radius: 0.3rem;
+  cursor: pointer;
+}
+
+.remove-btn:hover {
+  background: darkred;
+}
+
+.move-to-cart-btn {
+  background: #28a745;
+  color: #fff;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.3rem;
+  cursor: pointer;
+}
+
+.move-to-cart-btn:hover {
+  background: #218838;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 2rem;
+  color: #64748b;
+  font-style: italic;
+}
+</style>
+
+<div class="wishlist-wrapper">
+  <h2>Your Wishlist</h2>
+
+  <div class="wishlist-container">
+    <table class="wishlist-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Price</th>
+          <th style="width: 200px;">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="wishlist-items"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+  const wishlistItems = document.getElementById("wishlist-items");
+
+  function renderWishlist() {
+    wishlistItems.innerHTML = "";
+    if (wishlist.length === 0) {
+      wishlistItems.innerHTML = `<tr><td colspan="3" class="empty-message">Your wishlist is empty</td></tr>`;
+    } else {
+      wishlist.forEach((item, index) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${item.name}</td>
+          <td>₱${item.price}</td>
+          <td>
+            <button class="remove-btn" data-index="${index}">✖</button>
+            <button class="move-to-cart-btn" data-index="${index}">Move to Cart</button>
+          </td>
+        `;
+        wishlistItems.appendChild(row);
+      });
+    }
+  }
+
+  wishlistItems.addEventListener("click", function(e) {
+    if (e.target.classList.contains("remove-btn")) {
+      const index = e.target.dataset.index;
+      wishlist.splice(index, 1);
+      localStorage.setItem("wishlist", JSON.stringify(wishlist));
+      renderWishlist();
+    }
+    if (e.target.classList.contains("move-to-cart-btn")) {
+      const index = e.target.dataset.index;
+      const item = wishlist[index];
+
+      // Add to cart
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push(item);
+      localStorage.setItem("cart", JSON.stringify(cart));
+
+      // Remove from wishlist
+      wishlist.splice(index, 1);
+      localStorage.setItem("wishlist", JSON.stringify(wishlist));
+      renderWishlist();
+
+      alert(`${item.name} moved to cart!`);
+    }
+  });
+
+  renderWishlist();
+});
+</script>
+{% endblock content %}

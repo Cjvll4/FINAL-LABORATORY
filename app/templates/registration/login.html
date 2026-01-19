@@ -1,0 +1,184 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: url("{% static 'images/img.png' %}") no-repeat center  fixed;
+    background-size: cover;
+    position: relative;
+  }
+
+  body::before {
+     content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom right, rgba(0, 0, 0, 0.4), rgba(79, 79, 79, 0.4));
+    z-index: 0;
+  }
+
+  .login-wrapper {
+    margin-top: 5px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 45px;
+    border-radius: 18px;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.4);
+    color: #fff;
+    text-align: center;
+  }
+
+  .login-card h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #f1e8dc;
+  }
+
+  .login-card h1 span {
+    color: #f1e8dc;
+  }
+
+  .login-subtitle {
+    font-size: 0.95rem;
+    opacity: 0.85;
+    margin-bottom: 35px;
+  }
+
+  .form-group {
+    margin-bottom: 22px;
+    text-align: left;
+  }
+
+  .form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.85;
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.95);
+   transition: box-shadow 0.3s ease;
+  }
+
+  .form-group input:focus {
+    box-shadow: 0 0 0 3px rgba(244, 197, 66, 0.4);
+  }
+
+  .login-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    border: none;
+    background: #333;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+  }
+
+  .login-btn:hover {
+    color:white;
+    background: #2f3e33;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .signup-link {
+    margin-top: 22px;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .signup-link a {
+    margin-left: 6px;
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+    position: relative;
+    transition: 0.3s;
+  }
+
+  .signup-link a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 0;
+    height: 2px;
+    background: #ffffff;
+    transition: width 0.3s ease;
+  }
+
+  .signup-link a:hover::after {
+    width: 100%;
+  }
+
+  .signup-link a:hover {
+    opacity: 0.9;
+  }
+
+  @media (max-width: 480px) {
+    .login-card {
+      padding: 30px;
+    }
+  }
+</style>
+
+<div class="login-wrapper">
+  <div class="login-card">
+    <h1>Safe<span>Haven</span></h1>
+    <p class="login-subtitle">Login to your account</p>
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" name="username" placeholder="Enter your username" required>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter your password" required>
+      </div>
+
+      <button type="submit" class="login-btn">Login</button>
+    </form>
+
+    <div class="signup-link">
+     New here?
+      <a href="{% url 'signup' %}"> Sign Up</a>
+    </div>
+  </div>
+</div>
+
+{% endblock content %}

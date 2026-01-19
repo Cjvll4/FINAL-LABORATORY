@@ -1,0 +1,27 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block content %}
+
+ <div class="about" id="about" >
+        <div class="row">
+
+            <div class="video-container">
+                <video src="{% static 'images/video_about.mp4' %}" loop autoplay muted></video>
+            </div>
+
+            <div class="content">
+                <h3  class="heading" ><span>about</span>us</h3>
+                <p>
+                    where we believe that every flower tells a story of comfort and peace.
+                    Our journey began with a simple mission: to create a floral sanctuary that brings the calming essence of nature into your home.
+                    We hand-select each bloom for its beauty and longevity, ensuring that our arrangements provide a moment of stillness in an otherwise busy world.
+                    Whether you are celebrating life’s greatest joys or seeking a quiet retreat for your space,
+                    we are here to help you grow your own personal haven, one petal at a time.
+                </p>
+                <a href="#" class="btn">learn more</a>
+            </div>
+        </div>
+
+    </div>
+
+{% endblock content %}

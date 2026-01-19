@@ -1,0 +1,158 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block content %}
+<style>
+  .living h1 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-top: 0;
+    margin-bottom: 2.5rem;
+    color: #000;
+    position: relative;
+    z-index: 10;
+  }
+</style>
+
+<div class="living" id="living">
+  <h1 class="heading">latest <span>products</span></h1>
+
+  <div class="box-container">
+
+    <div class="box">
+      <span class="discount"> -10% </span>
+      <div class="image">
+        <img src="{% static 'images/img1.jpg' %}" alt="">
+        <div class="icons">
+          <a href="#" class="fas fa-heart add-to-wishlist" data-name="Sunflower" data-price="700" data-image="{% static 'images/img1.jpg' %}"></a>
+          <a href="#" class="fas fa-shopping-cart add-to-cart" data-name="Sunflower" data-price="700"></a>
+        </div>
+      </div>
+      <div class="content">
+        <h3>Sunflower Pot</h3>
+        <div class="price">₱700 <span>/ ₱1000</span></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <span class="discount"> -10% </span>
+      <div class="image">
+        <img src="{% static 'images/img2.jpg' %}" alt="">
+        <div class="icons">
+          <a href="#" class="fas fa-heart add-to-wishlist" data-name="Pink Rose" data-price="700" data-image="{% static 'images/img2.jpg' %}"></a>
+          <a href="#" class="fas fa-shopping-cart add-to-cart" data-name="Pink Rose" data-price="700"></a>
+        </div>
+      </div>
+      <div class="content">
+        <h3>Pink Rose Pot</h3>
+        <div class="price">₱700 <span>/ ₱1000</span></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <span class="discount"> -10% </span>
+      <div class="image">
+        <img src="{% static 'images/img3.jpg' %}" alt="">
+        <div class="icons">
+          <a href="#" class="fas fa-heart add-to-wishlist" data-name="White Daisy" data-price="700" data-image="{% static 'images/img3.jpg' %}"></a>
+          <a href="#" class="fas fa-shopping-cart add-to-cart" data-name="White Daisy" data-price="700"></a>
+        </div>
+      </div>
+      <div class="content">
+        <h3>White Daisy Pot</h3>
+        <div class="price">₱700 <span>/ ₱1000</span></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <span class="discount"> -10% </span>
+      <div class="image">
+        <img src="{% static 'images/img4.jpg' %}" alt="">
+        <div class="icons">
+          <a href="#" class="fas fa-heart add-to-wishlist" data-name="Lily" data-price="700" data-image="{% static 'images/img4.jpg' %}"></a>
+          <a href="#" class="fas fa-shopping-cart add-to-cart" data-name="Lily" data-price="700"></a>
+        </div>
+      </div>
+      <div class="content">
+        <h3>Lily Pot</h3>
+        <div class="price">₱700 <span>/ ₱1000</span></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <span class="discount"> -10% </span>
+      <div class="image">
+        <img src="{% static 'images/img5.jpg' %}" alt="">
+        <div class="icons">
+          <a href="#" class="fas fa-heart add-to-wishlist" data-name="Hydrangea" data-price="700" data-image="{% static 'images/img5.jpg' %}"></a>
+          <a href="#" class="fas fa-shopping-cart add-to-cart" data-name="Hydrangea" data-price="700"></a>
+        </div>
+      </div>
+      <div class="content">
+        <h3>Hydrangea Pot</h3>
+        <div class="price">₱700 <span>/ ₱1000</span></div>
+      </div>
+    </div>
+
+       <div class="box">
+      <span class="discount"> -10% </span>
+      <div class="image">
+        <img src="{% static 'images/c1.jpg' %}" alt="">
+        <div class="icons">
+          <a href="#" class="fas fa-heart add-to-wishlist" data-name="Lavender & Herbs Candle" data-price="700" data-image="{% static 'images/c1.jpg' %}"></a>
+          <a href="#" class="fas fa-shopping-cart add-to-cart" data-name="Lavender & Herbs Candle" data-price="700"></a>
+        </div>
+      </div>
+      <div class="content">
+        <h3>Lavender & Herbs</h3>
+        <div class="price">₱700 <span>/ ₱1000</span></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <span class="discount"> -10% </span>
+      <div class="image">
+        <img src="{% static 'images/c2.jpg' %}" alt="">
+        <div class="icons">
+          <a href="#" class="fas fa-heart add-to-wishlist" data-name="Pink Lavender & Espresso Candle" data-price="700" data-image="{% static 'images/c2.jpg' %}"></a>
+          <a href="#" class="fas fa-shopping-cart add-to-cart" data-name="Pink Lavender & Espresso Candle" data-price="700"></a>
+        </div>
+      </div>
+      <div class="content">
+        <h3>Pink Lavender & Espresso</h3>
+        <div class="price">₱700 <span>/ ₱1000</span></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <span class="discount"> -10% </span>
+      <div class="image">
+        <img src="{% static 'images/c3.jpg' %}" alt="">
+        <div class="icons">
+          <a href="#" class="fas fa-heart add-to-wishlist" data-name="White Barn Ribbed Glass Candle" data-price="700" data-image="{% static 'images/c3.jpg' %}"></a>
+          <a href="#" class="fas fa-shopping-cart add-to-cart" data-name="White Barn Ribbed Glass Candle" data-price="700"></a>
+        </div>
+      </div>
+      <div class="content">
+        <h3>White Barn Ribbed Glass</h3>
+        <div class="price">₱700 <span>/ ₱1000</span></div>
+      </div>
+    </div>
+    <div class="box">
+  <span class="discount"> -10% </span>
+  <div class="image">
+    <img src="{% static 'images/c4.jpg' %}" alt="">
+    <div class="icons">
+      <a href="#" class="fas fa-heart add-to-wishlist" data-name="Vanilla Amber Glow Candle" data-price="700" data-image="{% static 'images/c4.jpg' %}"></a>
+      <a href="#" class="fas fa-shopping-cart add-to-cart" data-name="Vanilla Amber Glow Candle" data-price="700"></a>
+    </div>
+  </div>
+  <div class="content">
+    <h3>Vanilla Amber Glow</h3>
+    <div class="price">₱700 <span>/ ₱1000</span></div>
+  </div>
+</div>
+
+
+  </div>
+</div>
+{% endblock content %}

@@ -1,0 +1,179 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block content %}
+<style>
+.edit-page {
+  margin-top: 80px;
+  padding: 0 5%;
+}
+
+.edit-page h1 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: #1e293b;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: auto;
+  background: #f8fafc;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.left-panel,
+.right-panel {
+  font-size: 0.95rem;
+  color: #334155;
+}
+
+.left-panel label,
+.right-panel label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.left-panel input,
+.right-panel input,
+.right-panel textarea,
+.right-panel select {
+  width: 100%;
+  padding: 0.6rem;
+  margin-bottom: 0.8rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: #white;
+}
+
+.error {
+  color: red;
+  font-size: 0.8rem;
+  margin-top: -0.4rem;
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.button-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.submit-btn {
+  padding: 0.6rem 1.5rem;
+  background: #333;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.submit-btn:hover,
+.back-btn:hover {
+  color:white;
+    background: #2f3e33;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.back-btn {
+    padding: 0.6rem 1.5rem;
+   background: #333;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.back-btn:hover {
+  color:white;
+    background: #2f3e33;
+}
+
+
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<div class="edit-page">
+  <h1>Edit Product</h1>
+
+  <form action="{% url 'product_update' object.pk %}" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="form-grid">
+
+
+      <div class="left-panel">
+        <label for="id_image">Image:</label>
+        {{ form.image }}
+        {% for error in form.image.errors %}
+          <span class="error">{{ error }}</span>
+        {% endfor %}
+
+        <label for="id_user">User:</label>
+        {{ form.user }}
+        {% for error in form.user.errors %}
+          <span class="error">{{ error }}</span>
+        {% endfor %}
+      </div>
+
+
+      <div class="right-panel">
+        <label for="id_name">Name:</label>
+        {{ form.name }}
+        {% for error in form.name.errors %}
+          <span class="error">{{ error }}</span>
+        {% endfor %}
+
+        <label for="id_description">Description:</label>
+        {{ form.description }}
+        {% for error in form.description.errors %}
+          <span class="error">{{ error }}</span>
+        {% endfor %}
+
+        <label for="id_product_type">Product Type:</label>
+        {{ form.product_type }}
+        {% for error in form.product_type.errors %}
+          <span class="error">{{ error }}</span>
+        {% endfor %}
+
+        <label for="id_category">Category:</label>
+        {{ form.category }}
+        {% for error in form.category.errors %}
+          <span class="error">{{ error }}</span>
+        {% endfor %}
+
+        <label for="id_price">Price:</label>
+        {{ form.price }}
+        {% for error in form.price.errors %}
+          <span class="error">{{ error }}</span>
+        {% endfor %}
+
+        <div class="button-row">
+          <input type="submit" value="Update" class="submit-btn">
+          <button type="button" onclick="window.history.back()" class="back-btn">← Back</button>
+        </div>
+      </div>
+
+    </div>
+  </form>
+</div>
+{% endblock content %}

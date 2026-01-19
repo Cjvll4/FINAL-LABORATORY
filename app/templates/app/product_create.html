@@ -1,0 +1,168 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block content %}
+<style>
+.product-page {
+  margin-top: 50px;
+  padding: 0 5%;
+}
+
+.product-page h1 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: #1e293b;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.left-panel,
+.right-panel {
+  background: #f8fafc;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  font-size: 0.95rem;
+}
+
+.left-panel label,
+.right-panel label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #334155;
+}
+
+.left-panel input[type="file"],
+.right-panel input,
+.right-panel textarea,
+.right-panel select {
+  width: 100%;
+  background: #E2E8F0;
+  padding: 0.6rem;
+  margin-bottom: 0.8rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: #334155;
+}
+
+.error {
+  color: red;
+  font-size: 0.8rem;
+  margin-top: -0.4rem;
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.submit-btn,
+.back-btn {
+  margin-top: 1.5rem;
+  padding: 0.6rem 1.5rem;
+  background: #333;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.submit-btn:hover,
+.back-btn:hover {
+  color: white;
+  background: #2f3e33;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive: stack columns on smaller screens */
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<div class="product-page">
+  <h1>New Product</h1>
+
+  <form action="{% url 'product_create' %}" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="form-grid">
+
+      <!-- Left Panel: Image + User -->
+      <div class="left-panel">
+        <label for="id_image">Image:</label>
+        <input type="file" id="id_image" name="image" accept="image/*">
+        {% for error in form.image.errors %}
+          <span class="error">{{ error }}</span>
+        {% endfor %}
+
+        <label for="id_user">User:</label>
+        <select name="user" id="id_user">
+          {% for user in users %}
+            <option value="{{ user.id }}">{{ user.username }}</option>
+          {% endfor %}
+        </select>
+        {% for error in form.user.errors %}
+          <span class="error">{{ error }}</span>
+        {% endfor %}
+      </div>
+
+      <!-- Right Panel: Product Details -->
+      <div class="right-panel">
+        <label for="id_name">Name:</label>
+        <input type="text" id="id_name" name="name">
+        {% for error in form.name.errors %}
+          <span class="error">{{ error }}</span>
+        {% endfor %}
+
+        <label for="id_description">Description:</label>
+        <textarea id="id_description" name="description"></textarea>
+        {% for error in form.description.errors %}
+          <span class="error">{{ error }}</span>
+        {% endfor %}
+
+        <label for="id_product_type">Product Type:</label>
+        <select id="id_product_type" name="product_type">
+          <option value="flower">Flower</option>
+          <option value="candle">Candle</option>
+        </select>
+        {% for error in form.product_type.errors %}
+          <span class="error">{{ error }}</span>
+        {% endfor %}
+
+        <label for="id_category">Category:</label>
+        <select id="id_category" name="category">
+          {% for category in categories %}
+            <option value="{{ category.pk }}">{{ category.name }}</option>
+          {% endfor %}
+        </select>
+        {% for error in form.category.errors %}
+          <span class="error">{{ error }}</span>
+        {% endfor %}
+
+        <label for="id_price">Price:</label>
+        <input type="number" id="id_price" name="price">
+        {% for error in form.price.errors %}
+          <span class="error">{{ error }}</span>
+        {% endfor %}
+
+        <div style="display:flex; gap:1rem;">
+          <button type="submit" class="submit-btn">Save</button>
+          <button type="button" onclick="window.history.back()" class="back-btn">← Back</button>
+        </div>
+      </div>
+
+    </div>
+  </form>
+</div>
+{% endblock content %}
